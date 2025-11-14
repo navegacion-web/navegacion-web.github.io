@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Saludo</title>
+<style>
+:root{ --bg:#f7f9fc; --card:#ffffff; --accent:#4f46e5; --muted:#6b7280 }
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); margin:0; display:flex; align-items:center; justify-content:center; height:100vh}
+.card{background:var(--card); padding:2rem; border-radius:12px; box-shadow:0 6px 24px rgba(16,24,40,0.06); width:min(720px,94%); text-align:center}
+h1{margin:0 0 0.5rem 0; font-size:clamp(1.5rem,3vw,2.25rem); color:var(--accent)}
+p{margin:0 0 1rem 0; color:var(--muted)}
+.name{font-weight:600; color:#111827}
+.controls{display:flex; gap:0.5rem; justify-content:center}
+input{padding:0.5rem 0.75rem; border-radius:8px; border:1px solid #e6e9ef; min-width:180px}
+button{padding:0.5rem 0.75rem; border-radius:8px; border:0; background:var(--accent); color:white; cursor:pointer}
+footer{margin-top:1rem; font-size:0.85rem; color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="card">
+<h1 id="greeting">¡Hola!</h1>
+<p id="sub">Un saludo interactivo creado con HTML, CSS y JavaScript.</p>
+
+
+<div class="controls">
+<input id="nameInput" type="text" placeholder="Escribe tu nombre..." />
+<button id="sayHi">Saludar</button>
+</div>
+
+
+<p style="margin-top:1rem">Tu nombre: <span class="name" id="nameDisplay">—</span></p>
+
+
+<footer>Presiona 'Enter' o el botón para ver el saludo personalizado.</footer>
+</main>
+
+
+<script>
+const input = document.getElementById('nameInput');
+const btn = document.getElementById('sayHi');
+const greeting = document.getElementById('greeting');
+const nameDisplay = document.getElementById('nameDisplay');
+
+
+function sayHello(){
+const name = input.value.trim();
+if(!name){
+greeting.textContent = '¡Hola!';
+nameDisplay.textContent = '—';
+return;
+}
+greeting.textContent = `¡Hola, ${name}!`;
+nameDisplay.textContent = name;
+}
+
+
+btn.addEventListener('click', sayHello);
+input.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') sayHello(); });
+</script>
+</body>
+</html>
